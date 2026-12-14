@@ -632,7 +632,7 @@ class MainFrame(MainFrameBase):
         if simulate and len(self.active_epithelium.cells):
             frames_per_second = float(self.str_from_text_input(self.simulation_speed_text_ctrl))
             simulation_delay = 1000 / frames_per_second  # (MS per S) / fps = ms per update
-            self.simulation_timer.Start(simulation_delay)
+            self.simulation_timer.Start(max(1, round(simulation_delay)))
             self.has_simulated = True
         else:
             self.simulation_timer.Stop()
